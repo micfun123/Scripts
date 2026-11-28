@@ -3,10 +3,11 @@
 #   gclone https://github.com/micfun123/Scripts  ->  ~/repo/github/micfun123/Scripts
 #   gclone git@gitlab.com:group/sub/proj.git     ->  ~/repo/gitlab/group/sub/proj
 # github.com and gitlab.com become "github" and "gitlab"; other hosts keep their name.
-# Extra arguments are passed to git clone. Prints the destination path.
+# Extra arguments are passed to git clone. Prints the destination path;
+# source gclone.zsh to also cd into it.
 set -euo pipefail
 
-[[ $# -ge 1 && $1 != -h && $1 != --help ]] || { sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+[[ $# -ge 1 && $1 != -h && $1 != --help ]] || { sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
 
 url="$1"; shift
 rest="${url#*://}"         # https://host/path or ssh://git@host/path
